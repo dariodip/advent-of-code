@@ -1,5 +1,4 @@
 use crate::input::Input;
-use std::collections::HashMap;
 
 const WAYPOINTS: &str = "roygbv";
 
@@ -14,21 +13,16 @@ pub fn solve(input: &mut Input) -> Result<u32, String> {
 }
 
 pub fn solve_part_one(program: &str) -> Result<u32, String> {
-    let mut distance: i32 = 0;
-    let mut cursor: usize = 0;
+    let mut distance = 0usize;
+    let mut cursor = 0usize;
 
     for c in program.chars() {
-        let Some(index) = WAYPOINTS.find(c) else {
-            return Err(format!("Found a wrong waypoint {c}"));
-        };
+        let index = WAYPOINTS
+            .find(c)
+            .ok_or_else(|| format!("Found a wrong waypoint: {c}"))?;
 
-        let offset: i32 = index as i32 - cursor as i32;
-
-        if offset <= 0 {
-            distance += WAYPOINTS.len() as i32 + offset;
-        } else {
-            distance += offset;
-        }
+        let steps = (index + WAYPOINTS.len() - cursor) % WAYPOINTS.len();
+        distance += if steps == 0 { WAYPOINTS.len() } else { steps };
         cursor = index;
     }
 
@@ -36,24 +30,12 @@ pub fn solve_part_one(program: &str) -> Result<u32, String> {
 }
 
 pub fn solve_part_two(program: &str) -> Result<u32, String> {
-    let mut weights = HashMap::new();
-    weights.insert('r', 0);
-    weights.insert('v', 1);
-    weights.insert('b', 2);
-    weights.insert('g', 3);
-    weights.insert('y', 4);
-    weights.insert('o', 5);
+    let order = "rvbgyo";
 
     let mut chars: Vec<char> = program.chars().collect();
-    chars.sort_by(|a, b| {
-        weights
-            .get(a)
-            .unwrap_or(&u32::MAX)
-            .cmp(weights.get(b).unwrap_or(&u32::MAX))
-    });
-    let sorted: String = chars.into_iter().collect();
+    chars.sort_by_key(|c| order.find(*c).unwrap_or(usize::MAX));
 
-    solve_part_one(&sorted)
+    solve_part_one(&chars.into_iter().collect::<String>())
 }
 
 #[test]
