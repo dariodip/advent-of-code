@@ -19,23 +19,32 @@ fn run() -> Result<(), String> {
         return Ok(());
     }
 
-    if args.len() != 3 {
+    if !(4..=5).contains(&args.len()) {
         usage();
     }
 
-    let mut input = String::new();
-    std::io::stdin()
-        .read_to_string(&mut input)
-        .map_err(|error| format!("Error reading input: {}", error))?;
+    let input = match args.get(4) {
+        Some(path) => std::fs::read_to_string(path.as_str())
+            .map_err(|error| format!("Error reading {}: {}", path, error))?,
+        None => {
+            let mut input = String::new();
+            std::io::stdin()
+                .read_to_string(&mut input)
+                .map_err(|error| format!("Error reading input: {}", error))?;
+            input
+        }
+    };
 
-    println!("{}", solve_raw(&args[1], &args[2], &input)?);
+    println!("{}", solve_raw(&args[1], &args[2], &args[3], &input)?);
 
     Ok(())
 }
 
 fn usage() -> ! {
-    eprintln!("Arguments: <day> <part>");
-    eprintln!("    where: day is 1-25");
+    eprintln!("Arguments: <year> <day> <part> [input_file]");
+    eprintln!("    where: year is e.g. 2021 or 2026");
+    eprintln!("           day is 1-25");
     eprintln!("       and part is 1 or 2");
+    eprintln!("    input is read from stdin when input_file is omitted");
     std::process::exit(1);
 }
