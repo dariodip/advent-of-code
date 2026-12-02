@@ -36,6 +36,8 @@ fn gaussian_sum(distance: i32) -> i32 {
 
 #[test]
 pub fn test_example() -> Result<(), String> {
+    use crate::input::{test_part_one, test_part_two};
+
     let example_input = "16,1,2,0,4,2,7,1,2,14";
     test_part_one!(example_input => 37);
     test_part_two!(example_input => 145);

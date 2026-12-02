@@ -139,6 +139,8 @@ pub fn test_basin() -> Result<(), String> {
 
 #[test]
 pub fn test_example() -> Result<(), String> {
+    use crate::input::{test_part_one, test_part_two};
+
     let example_input = r#"
     2199943210
     3987894921

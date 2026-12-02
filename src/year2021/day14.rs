@@ -59,15 +59,13 @@ pub fn solve(input: &mut Input) -> Result<u64, String> {
         .or_default() += 1;
 
     let most_common = element_freqs
-        .iter()
-        .map(|(_, c)| c)
+        .values()
         .max()
         .ok_or("Cannot find max on element frequencies")?;
     let least_common = element_freqs
-        .iter()
-        .map(|(_, c)| c)
+        .values()
         .min()
-        .ok_or("Cannot find max on element frequencies")?;
+        .ok_or("Cannot find min on element frequencies")?;
     Ok((most_common - least_common) / 2)
 }
 

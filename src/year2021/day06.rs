@@ -6,7 +6,7 @@ pub fn solve(input: &mut Input) -> Result<u64, String> {
         lanternfish_cycle(&mut initial_school)
     }
 
-    Ok(initial_school.iter().sum::<u64>() as u64)
+    Ok(initial_school.iter().sum::<u64>())
 }
 
 fn initial_school(text: &str) -> Result<[u64; 9], String> {

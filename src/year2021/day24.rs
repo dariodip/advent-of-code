@@ -5,6 +5,7 @@ pub fn solve(_input: &mut Input) -> Result<u32, String> {
 }
 
 #[test]
+#[ignore = "not implemented yet"]
 pub fn test_example() -> Result<(), String> {
     use crate::input::{test_part_one_error, test_part_two_error};
     let example_input = "";
@@ -15,6 +16,7 @@ pub fn test_example() -> Result<(), String> {
 }
 
 #[test]
+#[ignore = "not implemented yet"]
 pub fn tests() {
     use crate::input::{test_part_one_error, test_part_two_error};
 

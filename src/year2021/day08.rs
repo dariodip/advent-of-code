@@ -30,7 +30,7 @@ pub fn solve(input: &mut Input) -> Result<u32, String> {
             })
             .sum::<u32>();
 
-        Ok(valid_count as u32)
+        Ok(valid_count)
     }
 }
 
@@ -73,7 +73,7 @@ fn decode(value: &str, count: usize, input: Vec<HashSet<char>>) -> u32 {
         return digit;
     }
 
-    let digit: HashSet<char> = value.chars().into_iter().collect::<HashSet<_>>();
+    let digit: HashSet<char> = value.chars().collect::<HashSet<_>>();
 
     if digit.len() == 5 {
         if input[0].difference(&digit).count() == 0 {
@@ -110,6 +110,8 @@ fn extract_input(text: &str) -> Result<(Vec<&str>, Vec<&str>), String> {
 
 #[test]
 pub fn test_example() -> Result<(), String> {
+    use crate::input::test_part_one;
+
     let example_input = r#"
     be cfbegad cbdgef fgaecd cgeb fdcge agebfd fecdb fabcd edb | fdgacbe cefdb cefbgd gcbe
     edbfga begcd cbg gc gcadebf fbgde acbgfd abcde gfcbed gfec | fcgedb cgb dgebacf gc
