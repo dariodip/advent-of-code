@@ -13,27 +13,27 @@ impl Instruction {
     fn from_str(input: &str) -> Result<Self, String> {
         if input.to_lowercase().starts_with("fold along y") {
             let foldy = input.replace("fold along y=", "");
-            let y = foldy.parse::<u32>().map_err(|err| {
-                format!("Error while parsing line {}: {}", input, err.to_string())
-            })?;
+            let y = foldy
+                .parse::<u32>()
+                .map_err(|err| format!("Error while parsing line {}: {}", input, err))?;
             Ok(Self::FoldAlongY(y))
         } else if input.to_lowercase().starts_with("fold along x") {
             let foldx = input.replace("fold along x=", "");
-            let x = foldx.parse::<u32>().map_err(|err| {
-                format!("Error while parsing line {}: {}", input, err.to_string())
-            })?;
+            let x = foldx
+                .parse::<u32>()
+                .map_err(|err| format!("Error while parsing line {}: {}", input, err))?;
             Ok(Self::FoldAlongX(x))
         } else {
             let (x, y) = input
                 .trim()
                 .split_once(",")
                 .ok_or(format!("Invalid string {}", input))?;
-            let x = x.parse::<u32>().map_err(|err| {
-                format!("Error while parsing line {}: {}", input, err.to_string())
-            })?;
-            let y = y.parse::<u32>().map_err(|err| {
-                format!("Error while parsing line {}: {}", input, err.to_string())
-            })?;
+            let x = x
+                .parse::<u32>()
+                .map_err(|err| format!("Error while parsing line {}: {}", input, err))?;
+            let y = y
+                .parse::<u32>()
+                .map_err(|err| format!("Error while parsing line {}: {}", input, err))?;
             Ok(Self::Point(x, y))
         }
     }
@@ -136,7 +136,9 @@ pub fn test_example() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day13_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day13_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 704.to_string());
     test_part_two!(file_input => "HGAJBEHC".to_string());
 }

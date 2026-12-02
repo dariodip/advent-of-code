@@ -36,6 +36,8 @@ fn gaussian_sum(distance: i32) -> i32 {
 
 #[test]
 pub fn test_example() -> Result<(), String> {
+    use crate::input::{test_part_one, test_part_two};
+
     let example_input = "16,1,2,0,4,2,7,1,2,14";
     test_part_one!(example_input => 37);
     test_part_two!(example_input => 145);
@@ -46,7 +48,9 @@ pub fn test_example() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_one_error, test_part_two_error};
 
-    let file_input = include_str!("day07_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day07_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 333_755);
 
     test_part_one_error!("" => "Input is not comma-separated u16 values");

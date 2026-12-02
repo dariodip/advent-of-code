@@ -139,6 +139,8 @@ pub fn test_basin() -> Result<(), String> {
 
 #[test]
 pub fn test_example() -> Result<(), String> {
+    use crate::input::{test_part_one, test_part_two};
+
     let example_input = r#"
     2199943210
     3987894921
@@ -154,7 +156,9 @@ pub fn test_example() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day09_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day09_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 491);
     test_part_two!(file_input => 1075536);
 }

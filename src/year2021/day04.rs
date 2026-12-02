@@ -208,8 +208,8 @@ pub fn test_winning_board() -> Result<(), String> {
         won = board.try_mark(*num);
     }
     assert!(won);
-    let expected_rows = vec![0_u32, 57, 72, 47, 72];
-    let expected_cols = vec![31_u32, 37, 64, 57, 59];
+    let expected_rows = [0_u32, 57, 72, 47, 72];
+    let expected_cols = [31_u32, 37, 64, 57, 59];
     for (i, row_value) in board.rows.into_iter().enumerate() {
         assert_eq!(row_value, expected_rows[i]);
     }
@@ -235,11 +235,11 @@ pub fn test_board() -> Result<(), String> {
         let numbers = row_to_numbers(line)?;
         board.add_row(&numbers)?;
     }
-    let expected_rows = vec![63_u32, 61, 67, 42, 67]
+    let expected_rows = [63_u32, 61, 67, 42, 67]
         .iter()
         .map(|n| *n + 5)
         .collect::<Vec<u32>>();
-    let expected_cols = vec![58_u32, 46, 77, 64, 55]
+    let expected_cols = [58_u32, 46, 77, 64, 55]
         .iter()
         .map(|n| *n + 5)
         .collect::<Vec<u32>>();
@@ -256,7 +256,9 @@ pub fn test_board() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day04_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day04_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 55770);
     test_part_two!(file_input => 2980);
 }

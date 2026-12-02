@@ -6,7 +6,7 @@ pub fn solve(input: &mut Input) -> Result<u64, String> {
         lanternfish_cycle(&mut initial_school)
     }
 
-    Ok(initial_school.iter().sum::<u64>() as u64)
+    Ok(initial_school.iter().sum::<u64>())
 }
 
 fn initial_school(text: &str) -> Result<[u64; 9], String> {
@@ -50,7 +50,9 @@ pub fn test_example() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day06_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day06_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 360_761);
     test_part_two!(file_input => 1_632_779_838_045);
 }

@@ -154,7 +154,9 @@ pub fn test_points_from_line() -> Result<(), String> {
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day05_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day05_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 7318);
     test_part_two!(file_input => 19939);
 }

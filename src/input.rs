@@ -1,5 +1,4 @@
 #![allow(clippy::redundant_pub_crate)]
-#![allow(dead_code)]
 
 #[derive(Copy, Clone)]
 pub enum Part {
@@ -82,3 +81,14 @@ macro_rules! test_part_two_error {
 }
 #[cfg(test)]
 pub(crate) use test_part_two_error;
+
+/// Reads a puzzle input from disk, returning `None` when it is not present.
+///
+/// Puzzle inputs are gitignored, so tests skip the file-based assertions on a
+/// fresh checkout while the inline example tests still run.
+#[cfg(test)]
+pub fn file_input(path: &str) -> Option<&'static str> {
+    let path = format!("{}/{}", env!("CARGO_MANIFEST_DIR"), path);
+    let input = std::fs::read_to_string(path).ok()?;
+    Some(Box::leak(input.into_boxed_str()))
+}

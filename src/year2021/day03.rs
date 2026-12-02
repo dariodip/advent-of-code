@@ -16,7 +16,6 @@ pub fn solve(input: &mut Input) -> Result<u32, String> {
         .text
         .lines()
         .find(|l| !l.is_empty())
-        .take()
         .map(|l| l.trim().len())
         .unwrap_or_default();
 

@@ -110,7 +110,9 @@ pub fn tests() {
     test_part_one!(text => 150);
     test_part_two!(text => 900);
 
-    let file_input = include_str!("day02_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day02_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 1636725);
     test_part_two!(file_input => 1872757425);
 }

@@ -1,71 +1,156 @@
 #![forbid(unsafe_code)]
-#![crate_name = "advent_of_code"]
+
+pub mod input;
+pub mod years;
 
 mod common;
-#[cfg_attr(test, macro_use)]
-mod input;
 mod year2021;
+mod year2026;
 
 use crate::input::{Input, Part};
+use crate::years::YEARS;
 
-// Never inline to prevent stack size from blowing up in release builds.
-#[inline(never)]
-fn to_stringer_input<T: ToString>(
-    function: fn(&mut Input) -> Result<T, String>,
-    input: &mut Input,
-) -> Result<String, String> {
-    function(input).map(|value| value.to_string())
-}
+const MAX_INPUT_LEN: usize = 200_000;
 
-pub fn solve(day: u8, part: u8, input: &str) -> Result<String, String> {
-    if input.is_empty() {
-        return Err("No input provided".to_string());
-    } else if input.len() > 200_000 {
-        return Err("Input too large".to_string());
-    } else if !input.is_ascii() {
-        return Err("Non-ASCII input provided".to_string());
-    } else if !matches!(day, 1..=25) {
-        return Err("Invalid day provided".to_string());
-    }
+/// Solves `day` (1-25) of the given Advent of Code `year` for `part` (1 or 2).
+pub fn solve(year: u16, day: u8, part: u8, input: &str) -> Result<String, String> {
+    validate_input(input)?;
 
-    let mut input = Input {
-        part: if part == 1 { Part::One } else { Part::Two },
-        text: input,
+    let year_data = YEARS
+        .iter()
+        .find(|year_data| year_data.year == year)
+        .ok_or_else(|| format!("Unsupported year {}", year))?;
+
+    let day_index = match day {
+        1..=25 => usize::from(day) - 1,
+        _ => return Err("Invalid day provided".to_string()),
+    };
+    let solver = *year_data
+        .solvers
+        .get(day_index)
+        .ok_or_else(|| format!("Day {} of {} is not implemented", day, year))?;
+
+    let part = match part {
+        1 => Part::One,
+        2 => Part::Two,
+        _ => return Err("Invalid part provided".to_string()),
     };
 
-    match day {
-        1 => to_stringer_input(year2021::day01::solve, &mut input),
-        2 => to_stringer_input(year2021::day02::solve, &mut input),
-        3 => to_stringer_input(year2021::day03::solve, &mut input),
-        4 => to_stringer_input(year2021::day04::solve, &mut input),
-        5 => to_stringer_input(year2021::day05::solve, &mut input),
-        6 => to_stringer_input(year2021::day06::solve, &mut input),
-        7 => to_stringer_input(year2021::day07::solve, &mut input),
-        8 => to_stringer_input(year2021::day08::solve, &mut input),
-        9 => to_stringer_input(year2021::day09::solve, &mut input),
-        10 => to_stringer_input(year2021::day10::solve, &mut input),
-        11 => to_stringer_input(year2021::day11::solve, &mut input),
-        12 => to_stringer_input(year2021::day12::solve, &mut input),
-        13 => to_stringer_input(year2021::day13::solve, &mut input),
-        14 => to_stringer_input(year2021::day14::solve, &mut input),
-        15 => to_stringer_input(year2021::day15::solve, &mut input),
-        16 => to_stringer_input(year2021::day16::solve, &mut input),
-        17 => to_stringer_input(year2021::day17::solve, &mut input),
-        18 => to_stringer_input(year2021::day18::solve, &mut input),
-        19 => to_stringer_input(year2021::day19::solve, &mut input),
-        20 => to_stringer_input(year2021::day20::solve, &mut input),
-        21 => to_stringer_input(year2021::day21::solve, &mut input),
-        22 => to_stringer_input(year2021::day22::solve, &mut input),
-        23 => to_stringer_input(year2021::day23::solve, &mut input),
-        24 => to_stringer_input(year2021::day24::solve, &mut input),
-        25 => to_stringer_input(year2021::day25::solve, &mut input),
-        _ => Err(format!("Unsupported day {}", day)),
+    let mut input = Input { part, text: input };
+    solver(&mut input)
+}
+
+fn validate_input(input: &str) -> Result<(), String> {
+    if input.is_empty() {
+        Err("No input provided".to_string())
+    } else if input.len() > MAX_INPUT_LEN {
+        Err("Input too large".to_string())
+    } else if !input.is_ascii() {
+        Err("Non-ASCII input provided".to_string())
+    } else {
+        Ok(())
     }
 }
 
 /// A version of [solve](fn.solve.html) that takes strings as arguments and parses them to the required types.
-pub fn solve_raw(day: &str, part: &str, input: &str) -> Result<String, String> {
+pub fn solve_raw(year: &str, day: &str, part: &str, input: &str) -> Result<String, String> {
+    let year = year.parse::<u16>().map_err(|_| "Invalid year")?;
     let day = day.parse::<u8>().map_err(|_| "Invalid day")?;
     let part = part.parse::<u8>().map_err(|_| "Invalid part")?;
-    solve(day, part, input)
+    solve(year, day, part, input)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{solve, solve_raw};
+    use crate::years::YEARS;
+
+    #[test]
+    fn rejects_empty_input() {
+        assert_eq!(solve(2021, 1, 1, ""), Err("No input provided".to_string()));
+    }
+
+    #[test]
+    fn rejects_oversized_input() {
+        let input = "1".repeat(super::MAX_INPUT_LEN + 1);
+        assert_eq!(
+            solve(2021, 1, 1, &input),
+            Err("Input too large".to_string())
+        );
+    }
+
+    #[test]
+    fn rejects_non_ascii_input() {
+        assert_eq!(
+            solve(2021, 1, 1, "1\n\u{e9}"),
+            Err("Non-ASCII input provided".to_string())
+        );
+    }
+
+    #[test]
+    fn rejects_invalid_day() {
+        assert_eq!(
+            solve(2021, 0, 1, "1"),
+            Err("Invalid day provided".to_string())
+        );
+        assert_eq!(
+            solve(2021, 26, 1, "1"),
+            Err("Invalid day provided".to_string())
+        );
+    }
+
+    #[test]
+    fn rejects_invalid_part() {
+        assert_eq!(
+            solve(2021, 1, 0, "1"),
+            Err("Invalid part provided".to_string())
+        );
+        assert_eq!(
+            solve(2021, 1, 3, "1"),
+            Err("Invalid part provided".to_string())
+        );
+    }
+
+    #[test]
+    fn rejects_unsupported_year() {
+        assert_eq!(
+            solve(1999, 1, 1, "1"),
+            Err("Unsupported year 1999".to_string())
+        );
+    }
+
+    #[test]
+    fn rejects_unimplemented_day() {
+        let implemented = YEARS
+            .iter()
+            .find(|year| year.year == 2026)
+            .expect("2026 is registered")
+            .solvers
+            .len();
+
+        if implemented < 25 {
+            let day = u8::try_from(implemented + 1).expect("day fits in u8");
+            assert_eq!(
+                solve(2026, day, 1, "1"),
+                Err(format!("Day {} of 2026 is not implemented", day))
+            );
+        }
+    }
+
+    #[test]
+    fn solve_raw_parses_arguments() {
+        assert_eq!(solve_raw("2021", "1", "1", "1\n2"), Ok("1".to_string()));
+        assert_eq!(
+            solve_raw("x", "1", "1", "1"),
+            Err("Invalid year".to_string())
+        );
+        assert_eq!(
+            solve_raw("2021", "x", "1", "1"),
+            Err("Invalid day".to_string())
+        );
+        assert_eq!(
+            solve_raw("2021", "1", "x", "1"),
+            Err("Invalid part".to_string())
+        );
+    }
 }

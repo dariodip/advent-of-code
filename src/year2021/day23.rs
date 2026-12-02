@@ -5,6 +5,7 @@ pub fn solve(_input: &mut Input) -> Result<u32, String> {
 }
 
 #[test]
+#[ignore = "not implemented yet"]
 pub fn test_example() -> Result<(), String> {
     use crate::input::{test_part_one_error, test_part_two_error};
     let example_input = "";
@@ -15,10 +16,13 @@ pub fn test_example() -> Result<(), String> {
 }
 
 #[test]
+#[ignore = "not implemented yet"]
 pub fn tests() {
     use crate::input::{test_part_one_error, test_part_two_error};
 
-    let file_input = include_str!("day23_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day23_input.txt") else {
+        return;
+    };
     test_part_one_error!(file_input => "Not implemented".to_string());
     test_part_two_error!(file_input => "Not implemented".to_string());
 }

@@ -59,15 +59,13 @@ pub fn solve(input: &mut Input) -> Result<u64, String> {
         .or_default() += 1;
 
     let most_common = element_freqs
-        .iter()
-        .map(|(_, c)| c)
+        .values()
         .max()
         .ok_or("Cannot find max on element frequencies")?;
     let least_common = element_freqs
-        .iter()
-        .map(|(_, c)| c)
+        .values()
         .min()
-        .ok_or("Cannot find max on element frequencies")?;
+        .ok_or("Cannot find min on element frequencies")?;
     Ok((most_common - least_common) / 2)
 }
 
@@ -103,7 +101,9 @@ CN -> C";
 pub fn tests() {
     use crate::input::{test_part_one, test_part_two};
 
-    let file_input = include_str!("day14_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day14_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 2112);
     test_part_two!(file_input => 3243771149914);
 }

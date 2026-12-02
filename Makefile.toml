@@ -16,13 +16,13 @@ args = ["fmt", "--all", "--"]
 [tasks.watch]
 description = "Run the app in dev mode."
 command = "cargo"
-args = ["run", "--features=dev"]
+args = ["run"]
 watch = true
 
 [tasks.run]
 description = "Run the app in dev mode."
 command = "cargo"
-args = ["run", "--features=dev"]
+args = ["run"]
 
 [tasks.release]
 description = "Makes release."
@@ -36,7 +36,7 @@ args = ["sweep", "-s"]
 [tasks.build-release]
 description = "Runs cargo build --release."
 command = "cargo"
-args = ["build", "--release", "--features=${ENV}"]
+args = ["build", "--release"]
 
 [tasks.cache-cleanup]
 description = "Clean CI cache"
