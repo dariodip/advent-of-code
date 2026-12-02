@@ -9,6 +9,7 @@ This repository holds a single Rust project that contains all the days, organize
 ## Run the solutions
 
 The command line tool takes `<year> <day> <part>` as arguments and reads the problem input from `stdin`, or from an optional file path.
+Input files are not committed, so download the one you need first (see [Puzzle inputs](#puzzle-inputs)).
 To run the first part of day 1 for 2021:
 ```sh
 $ cat src/year2021/day01_input.txt | cargo run -q 2021 1 1
@@ -18,10 +19,25 @@ Or pass the input file directly:
 $ cargo run -q 2026 1 1 src/year2026/day01_input.txt
 ```
 
+## Puzzle inputs
+
+Puzzle inputs are personal and are not committed. They live next to each day as
+`src/yearNNNN/dayNN_input.txt` and are ignored by git.
+
+Download them with your Advent of Code session cookie:
+```sh
+$ export AOC_SESSION='<session cookie from adventofcode.com>'
+$ scripts/download_aoc.sh 2026 1
+```
+
+When an input file is missing, `cargo test` still runs the inline example tests
+and skips the assertions that need the real input. Benchmarks likewise skip
+days whose input file has not been downloaded.
+
 ## Add new solutions
 
 To add a new solution (*day*) to an existing year:
-- Download the input into `src/yearNNNN/dayNN_input.txt` (see `scripts/download_aoc.sh`);
+- Download the input into `src/yearNNNN/dayNN_input.txt` with `scripts/download_aoc.sh` (the file is gitignored);
 - Create a file `dayNN.rs` under `src/yearNNNN`;
 - Add a function `pub fn solve(input: &mut Input) -> Result<T, String>` under that file, where `T` implements `Display` (for example `u32`, `u64`, or `String`);
 - Add `dayNN` to the `days!(...)` list in `src/yearNNNN/mod.rs`.

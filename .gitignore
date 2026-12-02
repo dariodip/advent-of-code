@@ -2,3 +2,7 @@
 *.log
 .env
 sweep.timestamp
+
+# Advent of Code puzzle inputs are personal and must not be committed.
+# Download them locally with scripts/download_aoc.sh.
+src/year*/day*_input.txt

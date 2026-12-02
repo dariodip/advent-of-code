@@ -129,7 +129,9 @@ pub fn test_example() -> Result<(), String> {
 pub fn tests() {
     use crate::input::test_part_one;
 
-    let file_input = include_str!("day10_input.txt");
+    let Some(file_input) = crate::input::file_input("src/year2021/day10_input.txt") else {
+        return;
+    };
     test_part_one!(file_input => 464991);
     //test_part_two!(file_input => 0);
 }

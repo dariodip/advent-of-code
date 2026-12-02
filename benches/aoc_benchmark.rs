@@ -7,8 +7,10 @@ pub fn criterion_benchmark(c: &mut Criterion) {
     for year in YEARS {
         for day in 1..=year.solvers.len() as u8 {
             let input_path = format!("src/year{}/day{day:02}_input.txt", year.year);
-            let input = read_to_string(&input_path)
-                .unwrap_or_else(|error| panic!("cannot read {input_path}: {error}"));
+            // Puzzle inputs are not committed, so skip days that have not been downloaded.
+            let Ok(input) = read_to_string(&input_path) else {
+                continue;
+            };
 
             // Days without puzzle input are not implemented yet.
             if input.is_empty() {
