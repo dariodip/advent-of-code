@@ -9,6 +9,14 @@ pub fn parse_lines<T: FromStr>(input: &str) -> Result<Vec<T>, String> {
     map_lines(input, f)
 }
 
+pub fn clean_lines(input: &str) -> Vec<&str> {
+    input
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .collect()
+}
+
 pub fn map_lines<T, F>(input: &str, f: F) -> Result<Vec<T>, String>
 where
     F: Fn(usize, &str) -> Result<T, String>,

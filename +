@@ -1,0 +1,28 @@
+use crate::input::Input;
+
+pub fn solve(input: &mut Input) -> Result<u32, String> {
+    let program = input.text.trim();
+
+    if input.is_part_one() {
+        solve_part_one(program)
+    } else {
+        solve_part_two(program)
+    }
+}
+
+pub fn solve_part_one(program: &str) -> Result<u32, String> {
+    Err("Not implemented".into())
+}
+
+pub fn solve_part_two(program: &str) -> Result<u32, String> {}
+
+#[test]
+pub fn test_example() -> Result<(), String> {
+    use crate::input::{test_part_one, test_part_two};
+    let example_input = "obbvb";
+
+    test_part_one!(example_input => 16);
+    test_part_one!("rvvvbg" => 33);
+    test_part_two!("rybryb" => 32);
+    Ok(())
+}
